@@ -1,7 +1,10 @@
 main:
   - title: "Publications"
+    zh: "论文"
     url: /publications/
   - title: "Projects"
+    zh: "项目"
     url: /projects/
   - title: "CV"
+    zh: "简历"
     url: /cv/
