@@ -1,0 +1,22 @@
+{% assign affiliation_lang = "en" %}
+{% if page.lang == "zh-CN" %}{% assign affiliation_lang = "zh" %}{% endif %}
+<section class="affiliations" aria-labelledby="affiliations-title">
+  <h2 id="affiliations-title">{% if affiliation_lang == "zh" %}教育与科研经历{% else %}Education and research experience{% endif %}</h2>
+  <ul class="affiliation-grid" role="list">
+    {% for institution in site.data.affiliations %}
+      {% assign entry = institution[affiliation_lang] %}
+      <li class="affiliation-card">
+        <a class="affiliation-card__link" href="{{ entry.url | escape }}">
+          <span class="affiliation-card__mark" data-school="{{ institution.id }}">
+            <img src="{{ '/images/institutions/' | append: institution.logo | relative_url }}" alt="" decoding="async">
+          </span>
+          <span class="affiliation-card__text">
+            <strong class="affiliation-card__name">{{ entry.name | escape }}</strong>
+            <span class="affiliation-card__role">{{ entry.role | escape }}</span>
+            <span class="affiliation-card__detail">{{ entry.detail | escape }}</span>
+          </span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
