@@ -1,0 +1,7 @@
+---
+layout: single
+---
+<p><strong>{{ page.authors | escape }}</strong>{% if page.note %}<br>{{ page.note | escape }}{% endif %}</p>
+{{ content }}
+{% include publication-links.html paper=page %}
+<p><a href="{{ '/publications/' | relative_url }}">All publications</a></p>
