@@ -1,0 +1,21 @@
+{% assign papers = site.publications | sort: "date" | reverse %}
+{% assign last_year = "" %}
+{% for paper in papers %}
+  {% assign year = paper.date | date: "%Y" %}
+  {% assign display_paper = paper %}
+  {% if page.lang == "zh-CN" %}
+    {% assign chinese_paper = site.pages | where: "english_url", paper.url | first %}
+    {% assign display_paper = chinese_paper | default: paper %}
+  {% endif %}
+  {% assign citation_note = display_paper.note_zh | default: paper.note %}
+  {% if year != last_year %}
+    <h2>{{ year }}</h2>
+    {% assign last_year = year %}
+  {% endif %}
+  <article class="archive__item publication-entry">
+    <h3 class="archive__item-title"><a href="{{ display_paper.url | relative_url }}">{{ display_paper.title | escape }}</a></h3>
+    {% if display_paper.lang == "zh-CN" %}<p class="paper-original-title" lang="en">{{ paper.title | escape }}</p>{% endif %}
+    <p>{{ paper.authors | escape }}<br><em>{{ paper.venue | escape }}</em>{% if citation_note %} · {{ citation_note | escape }}{% endif %}</p>
+    {% include publication-links.html paper=paper %}
+  </article>
+{% endfor %}

@@ -1,0 +1,48 @@
+- id: glasgow
+  logo: glasgow.svg
+  en:
+    name: University of Glasgow
+    role: Joint undergraduate programme
+    detail: Electronics and electrical engineering with microelectronics
+    url: https://www.gla.ac.uk/schools/engineering/international/uestc/
+  zh:
+    name: 格拉斯哥大学
+    role: 联合培养本科生
+    detail: 电子与电气工程（微电子方向）
+    url: https://www.gla.ac.uk/schools/engineering/international/uestc/
+- id: uestc
+  logo: uestc.svg
+  en:
+    name: University of Electronic Science and Technology of China
+    role: Joint undergraduate programme
+    detail: Microelectronic Science and Engineering, Glasgow College
+    url: https://www.gla.uestc.edu.cn/
+  zh:
+    name: 电子科技大学
+    role: 联合培养本科生
+    detail: 格拉斯哥学院 · 微电子科学与工程
+    url: https://www.gla.uestc.edu.cn/
+- id: westlake
+  logo: westlake.png
+  en:
+    name: Westlake University
+    role: International summer school student · 2025
+    detail: Light-Neck and memory-efficient object detection
+    url: https://en.westlake.edu.cn/
+  zh:
+    name: 西湖大学
+    role: 国际暑校生 · 2025 年
+    detail: Light-Neck 与低内存开销的目标检测
+    url: https://www.westlake.edu.cn/
+- id: eit
+  logo: eit.png
+  en:
+    name: Eastern Institute of Technology, Ningbo
+    role: Research assistant
+    detail: Vision–language model compression and OmniSpeed benchmarks
+    url: https://www.eitech.edu.cn/en/
+  zh:
+    name: 宁波东方理工大学
+    role: 科研助理
+    detail: 视觉语言模型压缩与 OmniSpeed 推理评测
+    url: https://www.eitech.edu.cn/

@@ -1,0 +1,20 @@
+{% assign map_prefix = "" %}
+{% if page.lang == "zh-CN" %}{% assign map_prefix = "/zh" %}{% endif %}
+<ul>
+  <li><a href="{{ map_prefix | append: '/' | relative_url }}">{% if map_prefix == '/zh' %}关于我{% else %}About me{% endif %}</a></li>
+  {% for item in site.data.navigation.main %}
+    <li><a href="{{ map_prefix | append: item.url | relative_url }}">{% if map_prefix == '/zh' %}{{ item.zh }}{% else %}{{ item.title }}{% endif %}</a></li>
+  {% endfor %}
+</ul>
+<h2>{% if map_prefix == '/zh' %}论文详情{% else %}Publication pages{% endif %}</h2>
+<ul>
+  {% assign papers = site.publications | sort: "date" | reverse %}
+  {% for paper in papers %}
+    {% assign map_paper = paper %}
+    {% if page.lang == "zh-CN" %}
+      {% assign localized = site.pages | where: "english_url", paper.url | first %}
+      {% assign map_paper = localized | default: paper %}
+    {% endif %}
+    <li><a href="{{ map_paper.url | relative_url }}">{{ map_paper.title | escape }}</a></li>
+  {% endfor %}
+</ul>

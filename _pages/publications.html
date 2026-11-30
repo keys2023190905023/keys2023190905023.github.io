@@ -5,17 +5,4 @@ permalink: /publications/
 excerpt: "Selected research publications by Changyan Liu."
 ---
 
-{% assign papers = site.publications | sort: "date" | reverse %}
-{% assign last_year = "" %}
-{% for paper in papers %}
-  {% assign year = paper.date | date: "%Y" %}
-  {% if year != last_year %}
-    <h2>{{ year }}</h2>
-    {% assign last_year = year %}
-  {% endif %}
-  <article class="archive__item publication-entry">
-    <h3 class="archive__item-title"><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></h3>
-    <p>{{ paper.authors | escape }}<br><em>{{ paper.venue | escape }}</em>{% if paper.note %} · {{ paper.note | escape }}{% endif %}</p>
-    {% include publication-links.html paper=paper %}
-  </article>
-{% endfor %}
+{% include publication-list.html %}

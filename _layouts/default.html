@@ -3,15 +3,18 @@ layout: compress
 ---
 
 {% include base_path %}
+{% assign page_language = page.lang | default: "en" %}
+{% assign english_url = page.english_url | default: page.url %}
+{% assign translation = site.pages | where: "english_url", english_url | first %}
 
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
+<html lang="{{ page_language }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
   <head>
     {% include head.html %}
     {% include head/custom.html %}
   </head>
 
-  <body>
+  <body{% if english_url == '/' %} class="academic-home"{% endif %}>
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}

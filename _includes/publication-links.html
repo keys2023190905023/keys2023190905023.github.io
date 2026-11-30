@@ -1,3 +1,3 @@
 <p class="publication-links">
-  <a href="{{ include.paper.publisher_url | escape }}">{{ include.paper.publisher | escape }}</a>{% if include.paper.pdf_url %} · <a href="{{ include.paper.pdf_url | escape }}">PDF</a>{% endif %}{% if include.paper.code_url %} · <a href="{{ include.paper.code_url | escape }}">Code</a>{% endif %}
+  <a href="{{ include.paper.publisher_url | escape }}">{% if page.lang == 'zh-CN' and include.paper.publisher == 'Publisher' %}出版页面{% else %}{{ include.paper.publisher | escape }}{% endif %}</a>{% if include.paper.pdf_url %} · <a href="{{ include.paper.pdf_url | escape }}">PDF</a>{% endif %}{% if include.paper.code_url %} · <a href="{{ include.paper.code_url | escape }}">{% if page.lang == 'zh-CN' %}代码{% else %}Code{% endif %}</a>{% endif %}
 </p>

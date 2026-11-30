@@ -7,7 +7,9 @@ redirect_from:
 excerpt: "Changyan Liu's research on multimodal model compression, edge benchmarking, and FPGA acceleration."
 ---
 
-I’m **Changyan Liu (刘倡言)**, a microelectronics undergraduate at Glasgow College, University of Electronic Science and Technology of China. I work on **efficient AI systems**. Building object detectors for small FPGAs taught me to measure what a device spends time and memory on. I now bring that question to multimodal models running on GPUs.
+I’m **Changyan Liu (刘倡言)**, a microelectronics undergraduate at Glasgow College in Chengdu, a joint institute of the University of Glasgow and the University of Electronic Science and Technology of China. I work on **efficient AI systems**. Building object detectors for small FPGAs taught me to measure what a device spends time and memory on. I now bring that question to multimodal models running on GPUs.
+
+{% include affiliations.html %}
 
 ## Current research
 

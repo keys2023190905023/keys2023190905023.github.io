@@ -1,29 +1,42 @@
 {% include base_path %}
+{% assign lang_prefix = "" %}
+{% if page_language == "zh-CN" %}{% assign lang_prefix = "/zh" %}{% endif %}
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
+      <nav id="site-nav" class="greedy-nav" aria-label="{% if lang_prefix == '/zh' %}主导航{% else %}Main navigation{% endif %}">
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg persist {% if page.url == '/' or page.url == '/index.html' %}selected{% endif %}">
-            <a href="{{ base_path }}/">{{ site.title }}</a>
+          <li class="masthead__menu-item masthead__menu-item--lg persist {% if english_url == '/' %}selected{% endif %}">
+            <a href="{{ lang_prefix | append: '/' | relative_url }}"{% if english_url == '/' %} aria-current="page"{% endif %}>{% if lang_prefix == '/zh' %}刘倡言{% else %}{{ site.title }}{% endif %}</a>
           </li>
           {% for link in site.data.navigation.main %}
             {% if link.url contains 'http' %}
               {% assign domain = '' %}
             {% else %}
-              {% assign domain = base_path %}
+              {% assign domain = base_path | append: lang_prefix %}
             {% endif %}
-            <li class="masthead__menu-item {% if page.url contains link.url and link.url != '/' %}selected{% endif %}">
-              <a href="{{ domain }}{{ link.url }}">{{ link.title }}</a>
+            <li class="masthead__menu-item {% if english_url == link.url %}selected{% endif %}">
+              <a href="{{ domain }}{{ link.url }}"{% if english_url == link.url %} aria-current="page"{% endif %}>{% if lang_prefix == '/zh' %}{{ link.zh | default: link.title }}{% else %}{{ link.title }}{% endif %}</a>
             </li>
           {% endfor %}
           <li id="theme-toggle" class="masthead__menu-item persist tail">
-            <button type="button" aria-label="Toggle color theme"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></button>
+            <button type="button" aria-label="{% if lang_prefix == '/zh' %}切换浅色或深色外观{% else %}Toggle color theme{% endif %}"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i></button>
           </li>
         </ul>
-        <button class="greedy-nav__toggle" type="button"><span class="navicon"></span></button>
+        <button class="greedy-nav__toggle" type="button" aria-label="{% if lang_prefix == '/zh' %}更多导航链接{% else %}More navigation links{% endif %}"><span class="navicon"></span></button>
         <ul class="hidden-links hidden"></ul>
       </nav>
+      {% if translation %}
+        <nav class="language-picker" aria-label="{% if lang_prefix == '/zh' %}页面语言{% else %}Page language{% endif %}">
+          {% if lang_prefix == '/zh' %}
+            <a lang="en" hreflang="en" href="{{ english_url | relative_url }}" aria-label="English">EN</a>
+            <span lang="zh-CN" aria-current="true">中文</span>
+          {% else %}
+            <span lang="en" aria-current="true">EN</span>
+            <a lang="zh-CN" hreflang="zh-CN" href="{{ translation.url | relative_url }}">中文</a>
+          {% endif %}
+        </nav>
+      {% endif %}
     </div>
   </div>
 </div>
