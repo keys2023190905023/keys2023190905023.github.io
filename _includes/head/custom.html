@@ -2,7 +2,7 @@
 
 <!-- start custom head snippets -->
 
-<link rel="stylesheet" href="{{ '/assets/css/academic-profile.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/academic-profile.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% if translation %}
   <link rel="alternate" hreflang="en" href="{{ english_url | absolute_url }}">
   <link rel="alternate" hreflang="zh-CN" href="{{ translation.url | absolute_url }}">
