@@ -1,64 +1,28 @@
 ---
-layout: archive
-title: "CV"
+title: "Curriculum vitae"
 permalink: /cv/
-author_profile: true
-redirect_from:
-  - /resume
+excerpt: "Education, research experience, and selected engineering work."
 ---
 
-{% include base_path %}
+## Education
 
-Education
-======
-* Ph.D in Version Control Theory, GitHub University, 2018 (expected)
-* M.S. in Jekyll, GitHub University, 2014
-* B.S. in GitHub, GitHub University, 2012
+**University of Electronic Science and Technology of China**  
+Glasgow College, Chengdu, China · Microelectronic Science and Engineering, undergraduate, 2023–present.
 
-Work experience
-======
-* Spring 2024: Academic Pages Collaborator
-  * GitHub University
-  * Duties includes: Updates and improvements to template
-  * Supervisor: The Users
+## Research and open source
 
-* Fall 2015: Research Assistant
-  * GitHub University
-  * Duties included: Merging pull requests
-  * Supervisor: Professor Hub
+**Multimodal model compression.** I design and evaluate experiments that prune visual computation in vision–language models. My work includes operation-compression integration, image benchmark selection, and training and evaluation workflows. I am a community contributor to OmniSpeed. [OmniSpeed contributor listing](https://github.com/EIT-NLP/OmniSpeed#community-contributors)
 
-* Summer 2015: Research Assistant
-  * GitHub University
-  * Duties included: Tagging issues
-  * Supervisor: Professor Git
-  
-Skills
-======
-* Skill 1
-* Skill 2
-  * Sub-skill 2.1
-  * Sub-skill 2.2
-  * Sub-skill 2.3
-* Skill 3
+**Westlake University summer school, 2025.** I investigated how feature fusion in YOLOv8 affects activation memory. This work developed into Light-Neck, a detector neck that combines projected features through addition. [Light-Neck publication](https://doi.org/10.1109/EMC68537.2026.11441943)
 
-Publications
-======
-  <ul>{% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Talks
-======
-  <ul>{% for post in site.talks reversed %}
-    {% include archive-single-talk-cv.html  %}
-  {% endfor %}</ul>
-  
-Teaching
-======
-  <ul>{% for post in site.teaching reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Service and leadership
-======
-* Currently signed in to 43 different slack teams
+**BitSculptor.** I founded a student group at UESTC for peers interested in AI accelerators and connected the group with faculty guidance. Our work on deploying object detection to PYNQ-Z2 led to a first-author conference paper. [ICET paper](https://doi.org/10.1109/ICET69987.2026.11659266)
+
+**TinyEdgeBench.** I created and maintain an open-source suite for measuring edge-AI operators and model blocks on local CPUs and GPUs. [Repository](https://github.com/keys2023190905023/TinyEdgeBench)
+
+## Engineering skills
+
+- **Model compression and evaluation.** PyTorch, LoRA post-training, visual token pruning, and multimodal benchmarking with lmms-eval.
+- **Inference and measurement.** NumPy, ONNX Runtime, CPU and CUDA backend comparisons, latency distributions, and numerical error analysis.
+- **Digital hardware.** RTL design, Vivado implementation, PYNQ-Z2 deployment, and hardware–software partitioning.
+
+[Selected publications]({{ '/publications/' | relative_url }}) · [Projects and implementation details]({{ '/projects/' | relative_url }})
